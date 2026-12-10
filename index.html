@@ -13,13 +13,28 @@
         <p>Meu amor, minha parceira e a minha melhor escolha todos os dias.</p>
 
         <div class="contador-container">
-          <div class="contador" id="timer-conquista">
+          <div
+            class="contador"
+            id="timer-conquista"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            title="Clique para alternar entre anos/dias e total de dias"
+          >
             Calculando tempo de história...
           </div>
-          <div class="contador oficial" id="timer-namoro">
+          <div
+            class="contador oficial"
+            id="timer-namoro"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            title="Clique para alternar entre anos/dias e total de dias"
+          >
             Calculando tempo de namoro...
           </div>
         </div>
+        <small class="dica-contador">Toque no contador para ver o total em dias</small>
       </div>
     </header>
 
@@ -65,19 +80,6 @@
             sua barra sempre, segurar o seu choro e te fazer sorrir logo depois.
             ❤️
           </p>
-
-          <div class="vale-container">
-            <div class="vale-card">
-              <h3>🎟️ VALE DIA SEM ESTRESSE</h3>
-              <p>
-                Válido para: Um dia inteiro sem te irritar ou algo afins. Será
-                bem difícil, mas me vejo com um débito com você, então você tem
-                esse vale para resgatar. Como disse, vai ser difícil porque amo
-                te irritar kkk.
-              </p>
-              <small>*Sem data de validade.*</small>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -140,36 +142,91 @@
     <footer>Feito com ❤️ por João</footer>
 
     <script>
-      const dataConquista = new Date(2025, 6, 14);
-      const dataNamoro = new Date(2026, 4, 3);
+      const dataConquista = new Date(2025, 6, 14, 0, 0, 0);
+      const dataNamoro = new Date(2026, 4, 3, 0, 0, 0);
+      const DIAS_POR_ANO = 360;
 
-      function calcularDiferenca(data) {
+      const mostrarEmDias = {
+        "timer-conquista": false,
+        "timer-namoro": false,
+      };
+
+      function plural(valor, singular, pluralForma) {
+        return `${valor} ${valor === 1 ? singular : pluralForma}`;
+      }
+
+      function obterTotalDias(dataInicial) {
         const agora = new Date();
-        const diferenca = agora - data;
+        const diferenca = Math.max(0, agora - dataInicial);
+        return Math.floor(diferenca / (1000 * 60 * 60 * 24));
+      }
 
-        const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-        const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
-        const minutos = Math.floor((diferenca / 1000 / 60) % 60);
-        const segundos = Math.floor((diferenca / 1000) % 60);
+      function formatarAnosEDias360(totalDias) {
+        const anos = Math.floor(totalDias / DIAS_POR_ANO);
+        const diasRestantes = totalDias % DIAS_POR_ANO;
 
-        return `${dias} dias, ${horas}h ${minutos}m ${segundos}s`;
+        if (anos === 0) {
+          return plural(totalDias, "dia", "dias");
+        }
+
+        if (diasRestantes === 0) {
+          return plural(anos, "ano", "anos");
+        }
+
+        return `${plural(anos, "ano", "anos")} e ${plural(
+          diasRestantes,
+          "dia",
+          "dias"
+        )}`;
+      }
+
+      function renderizarContador(id, prefixo, dataInicial) {
+        const el = document.getElementById(id);
+        const emDias = Boolean(mostrarEmDias[id]);
+        const totalDias = obterTotalDias(dataInicial);
+
+        const textoTempo = emDias
+          ? plural(totalDias, "dia", "dias")
+          : formatarAnosEDias360(totalDias);
+
+        el.innerHTML = `${prefixo}<br><strong>${textoTempo}</strong>`;
+        el.setAttribute("aria-pressed", emDias ? "true" : "false");
+        el.classList.toggle("modo-dias", emDias);
       }
 
       function atualizarContadores() {
-        document.getElementById(
-          "timer-conquista"
-        ).innerHTML = `Conquistando seu coração há:<br><strong>${calcularDiferenca(
+        renderizarContador(
+          "timer-conquista",
+          "Conquistando seu coração há:",
           dataConquista
-        )}</strong>`;
-        document.getElementById(
-          "timer-namoro"
-        ).innerHTML = `💍 Namorando oficialmente há:<br><strong>${calcularDiferenca(
+        );
+        renderizarContador(
+          "timer-namoro",
+          "💍 Namorando oficialmente há:",
           dataNamoro
-        )}</strong>`;
+        );
       }
 
-      setInterval(atualizarContadores, 1000);
+      function configurarCliques() {
+        Object.keys(mostrarEmDias).forEach((id) => {
+          const el = document.getElementById(id);
+          el.addEventListener("click", () => {
+            mostrarEmDias[id] = !mostrarEmDias[id];
+            atualizarContadores();
+          });
+          el.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              mostrarEmDias[id] = !mostrarEmDias[id];
+              atualizarContadores();
+            }
+          });
+        });
+      }
+
+      configurarCliques();
       atualizarContadores();
+      setInterval(atualizarContadores, 1000);
     </script>
   </body>
 </html>

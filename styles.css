@@ -18,7 +18,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow-x: hidden; /* Trava o scroll lateral */
+  overflow-x: hidden;
   width: 100%;
 }
 
@@ -27,7 +27,7 @@ header {
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: center; /* Centralização vertical perfeita no Desktop */
+  align-items: center;
   text-align: center;
   background: linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.42)),
     url("imagens/capa.jpg");
@@ -37,13 +37,13 @@ header {
 }
 
 .hero-text {
-  background: rgba(255, 255, 255, 0.92); /* Um pouco mais opaco para leitura perfeita */
+  background: rgba(255, 255, 255, 0.92);
   padding: 30px 20px;
   border-radius: 25px;
   box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
   backdrop-filter: blur(8px);
   width: 90%;
-  max-width: 440px; /* Segura o tamanho ideal no monitor */
+  max-width: 440px;
   margin: 0 auto;
 }
 
@@ -69,31 +69,54 @@ h1 {
 }
 
 .contador {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: bold;
   background: var(--cor-primaria);
   color: white;
-  padding: 12px 15px;
-  border-radius: 50px;
+  padding: 12px 18px;
+  border-radius: 30px;
   width: 100%;
   max-width: 400px;
-  box-shadow: 0 4px 10px rgba(255, 77, 109, 0.15);
-  line-height: 1.4;
+  box-shadow: 0 4px 10px rgba(255, 77, 109, 0.18);
+  line-height: 1.45;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.contador:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 77, 109, 0.28);
+}
+
+.contador:active {
+  transform: scale(0.98);
 }
 
 .contador.oficial {
-  background: #d90429; /* Destaque para o namoro oficial */
-  transform: scale(1.03);
+  background: #d90429;
   box-shadow: 0 4px 15px rgba(217, 4, 41, 0.3);
 }
 
-/* --- AVATAR ESTILO WHATSAPP (CORRIGIDO) --- */
+.contador.oficial:hover {
+  box-shadow: 0 6px 18px rgba(217, 4, 41, 0.42);
+}
+
+.dica-contador {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.76rem;
+  color: #7c6d7f;
+  font-style: italic;
+}
+
+/* --- AVATAR ESTILO WHATSAPP --- */
 .avatar-container {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
-  margin-top: -60px; /* Entrecala perfeitamente flutuando sobre a capa */
+  margin-top: -60px;
   margin-bottom: 20px;
   position: relative;
   z-index: 10;
@@ -102,7 +125,7 @@ h1 {
 .avatar-whatsapp {
   width: 120px;
   height: 120px;
-  border-radius: 50%; /* Recorte idêntico ao do WhatsApp */
+  border-radius: 50%;
   object-fit: cover;
   border: 4px solid white;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
@@ -145,42 +168,6 @@ h1 {
 .envelope p {
   margin-bottom: 15px;
   text-align: justify;
-}
-
-/* Vale-Date */
-.vale-container {
-  margin-top: 30px;
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-.vale-card {
-  background: linear-gradient(135deg, #fff, #fff0f2);
-  border: 2px dashed var(--cor-primaria);
-  border-radius: 15px;
-  padding: 20px;
-  text-align: center;
-  box-shadow: 0 5px 15px rgba(255, 77, 109, 0.1);
-  width: 100%;
-}
-
-.vale-card h3 {
-  color: var(--cor-primaria);
-  margin-bottom: 10px;
-  font-family: "Segoe UI", sans-serif;
-  font-size: 1.15rem;
-}
-
-.vale-card p {
-  font-size: 0.95rem;
-  margin-bottom: 8px;
-  text-align: center;
-}
-
-.vale-card small {
-  color: #a095a1;
-  font-style: italic;
 }
 
 /* Galeria Automática */
@@ -235,14 +222,14 @@ footer {
   }
 
   .contador {
-    font-size: 0.78rem;
-    padding: 10px 8px;
+    font-size: 0.82rem;
+    padding: 10px 10px;
   }
 
   .avatar-container {
-    margin-top: -60px; /* Trava o alinhamento flutuante no celular */
+    margin-top: -60px;
     margin-bottom: 10px;
-    justify-content: center; /* Força o centro absoluto no mobile */
+    justify-content: center;
   }
 
   .envelope {
@@ -251,15 +238,7 @@ footer {
   }
 
   .galeria {
-    grid-template-columns: 1fr; /* Uma foto por linha no smartphone */
+    grid-template-columns: 1fr;
     padding: 10px;
-  }
-
-  .vale-card h3 {
-    font-size: 1.05rem;
-  }
-
-  .vale-card p {
-    font-size: 0.88rem;
   }
 }

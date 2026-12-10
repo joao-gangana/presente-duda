@@ -19,7 +19,7 @@
             role="button"
             tabindex="0"
             aria-pressed="false"
-            title="Clique para alternar entre o resumo e dias, horas e segundos"
+            title="Clique para alternar entre anos/meses e dias, horas e segundos"
           >
             Calculando tempo de história...
           </div>
@@ -29,7 +29,7 @@
             role="button"
             tabindex="0"
             aria-pressed="false"
-            title="Clique para alternar entre o resumo e dias, horas e segundos"
+            title="Clique para alternar entre anos/meses e dias, horas e segundos"
           >
             Calculando tempo de namoro...
           </div>
@@ -154,14 +154,11 @@
         return `${valor} ${valor === 1 ? singular : pluralForma}`;
       }
 
-      function formatarResumo(dataInicial) {
+      function formatarAnosEMeses(dataInicial) {
         const agora = new Date();
         if (agora <= dataInicial) {
-          return "0 dias";
+          return "0 meses";
         }
-
-        const diferencaMs = agora - dataInicial;
-        const totalDias = Math.floor(diferencaMs / (1000 * 60 * 60 * 24));
 
         let anos = agora.getFullYear() - dataInicial.getFullYear();
         let meses = agora.getMonth() - dataInicial.getMonth();
@@ -169,32 +166,19 @@
 
         if (dias < 0) {
           meses -= 1;
-          const ultimoDiaMesAnterior = new Date(
-            agora.getFullYear(),
-            agora.getMonth(),
-            0
-          ).getDate();
-          dias += ultimoDiaMesAnterior;
         }
         if (meses < 0) {
           meses += 12;
           anos -= 1;
         }
 
-        const totalMeses = anos * 12 + meses;
-
-        if (anos >= 1) {
-          if (meses > 0) {
-            return `${plural(anos, "ano", "anos")} e ${plural(meses, "mês", "meses")}`;
-          }
+        if (anos > 0 && meses > 0) {
+          return `${plural(anos, "ano", "anos")} e ${plural(meses, "mês", "meses")}`;
+        }
+        if (anos > 0) {
           return plural(anos, "ano", "anos");
         }
-
-        if (totalMeses >= 1) {
-          return plural(totalMeses, "mês", "meses");
-        }
-
-        return plural(totalDias, "dia", "dias");
+        return plural(meses, "mês", "meses");
       }
 
       function formatarDiasHorasSegundos(dataInicial) {
@@ -214,7 +198,7 @@
         const detalhado = Boolean(mostrarDiasHorasSegundos[id]);
         const textoTempo = detalhado
           ? formatarDiasHorasSegundos(dataInicial)
-          : formatarResumo(dataInicial);
+          : formatarAnosEMeses(dataInicial);
 
         el.innerHTML = `${prefixo}<br><strong>${textoTempo}</strong>`;
         el.setAttribute("aria-pressed", detalhado ? "true" : "false");

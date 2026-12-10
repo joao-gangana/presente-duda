@@ -19,7 +19,7 @@
             role="button"
             tabindex="0"
             aria-pressed="false"
-            title="Clique para alternar entre anos/dias e total de dias"
+            title="Clique para alternar entre o resumo e dias, horas e segundos"
           >
             Calculando tempo de história...
           </div>
@@ -29,12 +29,12 @@
             role="button"
             tabindex="0"
             aria-pressed="false"
-            title="Clique para alternar entre anos/dias e total de dias"
+            title="Clique para alternar entre o resumo e dias, horas e segundos"
           >
             Calculando tempo de namoro...
           </div>
         </div>
-        <small class="dica-contador">Toque no contador para ver o total em dias</small>
+        <small class="dica-contador">Toque no contador para ver dias, horas e segundos</small>
       </div>
     </header>
 
@@ -144,9 +144,8 @@
     <script>
       const dataConquista = new Date(2025, 6, 14, 0, 0, 0);
       const dataNamoro = new Date(2026, 4, 3, 0, 0, 0);
-      const DIAS_POR_ANO = 360;
 
-      const mostrarEmDias = {
+      const mostrarDiasHorasSegundos = {
         "timer-conquista": false,
         "timer-namoro": false,
       };
@@ -155,43 +154,71 @@
         return `${valor} ${valor === 1 ? singular : pluralForma}`;
       }
 
-      function obterTotalDias(dataInicial) {
+      function formatarResumo(dataInicial) {
         const agora = new Date();
-        const diferenca = Math.max(0, agora - dataInicial);
-        return Math.floor(diferenca / (1000 * 60 * 60 * 24));
-      }
-
-      function formatarAnosEDias360(totalDias) {
-        const anos = Math.floor(totalDias / DIAS_POR_ANO);
-        const diasRestantes = totalDias % DIAS_POR_ANO;
-
-        if (anos === 0) {
-          return plural(totalDias, "dia", "dias");
+        if (agora <= dataInicial) {
+          return "0 dias";
         }
 
-        if (diasRestantes === 0) {
+        const diferencaMs = agora - dataInicial;
+        const totalDias = Math.floor(diferencaMs / (1000 * 60 * 60 * 24));
+
+        let anos = agora.getFullYear() - dataInicial.getFullYear();
+        let meses = agora.getMonth() - dataInicial.getMonth();
+        let dias = agora.getDate() - dataInicial.getDate();
+
+        if (dias < 0) {
+          meses -= 1;
+          const ultimoDiaMesAnterior = new Date(
+            agora.getFullYear(),
+            agora.getMonth(),
+            0
+          ).getDate();
+          dias += ultimoDiaMesAnterior;
+        }
+        if (meses < 0) {
+          meses += 12;
+          anos -= 1;
+        }
+
+        const totalMeses = anos * 12 + meses;
+
+        if (anos >= 1) {
+          if (meses > 0) {
+            return `${plural(anos, "ano", "anos")} e ${plural(meses, "mês", "meses")}`;
+          }
           return plural(anos, "ano", "anos");
         }
 
-        return `${plural(anos, "ano", "anos")} e ${plural(
-          diasRestantes,
-          "dia",
-          "dias"
-        )}`;
+        if (totalMeses >= 1) {
+          return plural(totalMeses, "mês", "meses");
+        }
+
+        return plural(totalDias, "dia", "dias");
+      }
+
+      function formatarDiasHorasSegundos(dataInicial) {
+        const agora = new Date();
+        const diferenca = Math.max(0, agora - dataInicial);
+
+        const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+        const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+        const segundos = Math.floor((diferenca / 1000) % 60);
+
+        return `${plural(dias, "dia", "dias")}, ${horas}h ${minutos}m ${segundos}s`;
       }
 
       function renderizarContador(id, prefixo, dataInicial) {
         const el = document.getElementById(id);
-        const emDias = Boolean(mostrarEmDias[id]);
-        const totalDias = obterTotalDias(dataInicial);
-
-        const textoTempo = emDias
-          ? plural(totalDias, "dia", "dias")
-          : formatarAnosEDias360(totalDias);
+        const detalhado = Boolean(mostrarDiasHorasSegundos[id]);
+        const textoTempo = detalhado
+          ? formatarDiasHorasSegundos(dataInicial)
+          : formatarResumo(dataInicial);
 
         el.innerHTML = `${prefixo}<br><strong>${textoTempo}</strong>`;
-        el.setAttribute("aria-pressed", emDias ? "true" : "false");
-        el.classList.toggle("modo-dias", emDias);
+        el.setAttribute("aria-pressed", detalhado ? "true" : "false");
+        el.classList.toggle("expandido", detalhado);
       }
 
       function atualizarContadores() {
@@ -208,16 +235,16 @@
       }
 
       function configurarCliques() {
-        Object.keys(mostrarEmDias).forEach((id) => {
+        Object.keys(mostrarDiasHorasSegundos).forEach((id) => {
           const el = document.getElementById(id);
           el.addEventListener("click", () => {
-            mostrarEmDias[id] = !mostrarEmDias[id];
+            mostrarDiasHorasSegundos[id] = !mostrarDiasHorasSegundos[id];
             atualizarContadores();
           });
           el.addEventListener("keydown", (event) => {
             if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
-              mostrarEmDias[id] = !mostrarEmDias[id];
+              mostrarDiasHorasSegundos[id] = !mostrarDiasHorasSegundos[id];
               atualizarContadores();
             }
           });

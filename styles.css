@@ -1,244 +1,259 @@
-:root {
-  --cor-fundo: #fff5f7;
-  --cor-primaria: #ff4d6d;
-  --cor-secundaria: #ffb3c1;
-  --cor-texto: #594d5b;
-}
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para a minha Namorada ❤️</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header id="capa">
+      <div class="hero-text">
+        <h1>Para a minha Namorada ❤️</h1>
+        <p>Meu amor, minha parceira e a minha melhor escolha todos os dias.</p>
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+        <div class="contador-container">
+          <div
+            class="contador"
+            id="timer-conquista"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            title="Clique para alternar entre o resumo e dias, horas e segundos"
+          >
+            Calculando tempo de história...
+          </div>
+          <div
+            class="contador oficial"
+            id="timer-namoro"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            title="Clique para alternar entre o resumo e dias, horas e segundos"
+          >
+            Calculando tempo de namoro...
+          </div>
+        </div>
+        <small class="dica-contador">Toque no contador para ver dias, horas e segundos</small>
+      </div>
+    </header>
 
-body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: var(--cor-fundo);
-  color: var(--cor-texto);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow-x: hidden;
-  width: 100%;
-}
+    <main>
+      <div class="avatar-container">
+        <img src="imagens/capa.jpg" alt="Nossa Foto" class="avatar-whatsapp" />
+      </div>
 
-header {
-  height: 100vh;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background: linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.42)),
-    url("imagens/capa.jpg");
-  background-size: cover;
-  background-position: center;
-  background-attachment: scroll;
-}
+      <section class="mensagem">
+        <h2>Feliz Dia dos Namorados! ✨</h2>
+        <p>
+          Duda, hoje o dia é totalmente nosso. Do lado de cá tem alguém que te
+          ama cada dia mais, que planeja o futuro inteiro contigo e que tem o
+          maior orgulho do mundo de te chamar de namorada.
+        </p>
+      </section>
 
-.hero-text {
-  background: rgba(255, 255, 255, 0.92);
-  padding: 30px 20px;
-  border-radius: 25px;
-  box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
-  backdrop-filter: blur(8px);
-  width: 90%;
-  max-width: 440px;
-  margin: 0 auto;
-}
+      <section class="carta-digital">
+        <div class="envelope">
+          <h2>Minha Duda,</h2>
+          <p>
+            Hoje eu só quero te lembrar o quanto você é essencial na minha vida.
+            O tempo vai passando e a única certeza que eu tenho é que escolher
+            você todos os dias é a melhor decisão que eu já tomei.
+          </p>
+          <p>
+            Eu sei que às vezes sou meio difícil, meio cabeça dura, mas com você
+            eu aprendo diariamente a ser alguém melhor. Você trouxe cor, paz e
+            um sentido completamente novo para os meus dias. Cada sorriso seu,
+            cada momento simples ao seu lado, vale mais do que qualquer outra
+            coisa.
+          </p>
+          <p>
+            Sei que as coisas saem do planejado às vezes, que às vezes minha
+            teimosia e orgulho batem forte, às vezes te decepciono em algumas
+            coisas e te entristeço, mas quero que saiba que ainda estou
+            aprendendo o que é realmente amar alguém. Conviver com você já me
+            trouxe muitos ensinamentos e cada vez mais aprendo coisas novas.
+          </p>
+          <p>
+            <strong>Eu amo você, minha namorada linda!</strong> Obrigado por ser
+            meu refúgio e minha parceira de vida. Conta comigo para segurar a
+            sua barra sempre, segurar o seu choro e te fazer sorrir logo depois.
+            ❤️
+          </p>
+        </div>
+      </section>
 
-h1 {
-  color: var(--cor-primaria);
-  font-size: calc(1.4rem + 1vw);
-  margin-bottom: 8px;
-}
+      <section class="galeria">
+        <div class="foto-card">
+          <img src="imagens/1.jpg" alt="Momento nosso" />
+          <p class="legenda">Amo cada detalhe seu ✨</p>
+        </div>
 
-.hero-text p {
-  font-size: 1rem;
-  margin-bottom: 15px;
-}
+        <div class="foto-card">
+          <img src="imagens/2.jpg" alt="Momento nosso" />
+          <p class="legenda">O seu sorriso continua sendo o meu favorito 😍</p>
+        </div>
 
-/* --- CONTADORES --- */
-.contador-container {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: center;
-  margin-top: 15px;
-  width: 100%;
-}
+        <div class="foto-card">
+          <img src="imagens/3.jpg" alt="Momento nosso" />
+          <p class="legenda">Sempre maravilhosa, em qualquer momento ❤️</p>
+        </div>
 
-.contador {
-  font-size: 0.9rem;
-  font-weight: bold;
-  background: var(--cor-primaria);
-  color: white;
-  padding: 12px 18px;
-  border-radius: 30px;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: 0 4px 10px rgba(255, 77, 109, 0.18);
-  line-height: 1.45;
-  cursor: pointer;
-  user-select: none;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
+        <div class="foto-card">
+          <img src="imagens/4.jpg" alt="Momento nosso" />
+          <p class="legenda">Foto do nosso primeiro day use</p>
+        </div>
 
-.contador:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(255, 77, 109, 0.28);
-}
+        <div class="foto-card">
+          <img src="imagens/5.jpg" alt="Momento nosso" />
+          <p class="legenda">Minha parceira para todas as horas 💖</p>
+        </div>
 
-.contador:active {
-  transform: scale(0.98);
-}
+        <div class="foto-card">
+          <img src="imagens/6.jpg" alt="Momento nosso" />
+          <p class="legenda">Uma das nossas primeiras fotos</p>
+        </div>
 
-.contador.oficial {
-  background: #d90429;
-  box-shadow: 0 4px 15px rgba(217, 4, 41, 0.3);
-}
+        <div class="foto-card">
+          <img src="imagens/7.jpg" alt="Momento nosso" />
+          <p class="legenda">
+            A dona do meu coração e dos meus melhores sorrisos (foto que eu
+            sempre vejo)
+          </p>
+        </div>
 
-.contador.oficial:hover {
-  box-shadow: 0 6px 18px rgba(217, 4, 41, 0.42);
-}
+        <div class="foto-card">
+          <img src="imagens/8.jpg" alt="Momento nosso" />
+          <p class="legenda">Por mais e mais momentos assim coladinhos 💕</p>
+        </div>
 
-.dica-contador {
-  display: block;
-  margin-top: 10px;
-  font-size: 0.76rem;
-  color: #7c6d7f;
-  font-style: italic;
-}
+        <div class="foto-card">
+          <img src="imagens/9.jpg" alt="Momento nosso" />
+          <p class="legenda">Tem que ter pelo menos uma foto "zoada" 🌹</p>
+        </div>
 
-/* --- AVATAR ESTILO WHATSAPP --- */
-.avatar-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin-top: -60px;
-  margin-bottom: 20px;
-  position: relative;
-  z-index: 10;
-}
+        <div class="foto-card">
+          <img src="imagens/10.jpg" alt="Momento nosso" />
+          <p class="legenda">Nossa história está só começando... Te amo! 💍</p>
+        </div>
+      </section>
+    </main>
 
-.avatar-whatsapp {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid white;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-}
+    <footer>Feito com ❤️ por João</footer>
 
-.mensagem {
-  padding: 30px 20px 10px 20px;
-  text-align: center;
-  max-width: 600px;
-}
+    <script>
+      const dataConquista = new Date(2025, 6, 14, 0, 0, 0);
+      const dataNamoro = new Date(2026, 4, 3, 0, 0, 0);
 
-.mensagem h2 {
-  color: var(--cor-primaria);
-  margin-bottom: 10px;
-}
+      const mostrarDiasHorasSegundos = {
+        "timer-conquista": false,
+        "timer-namoro": false,
+      };
 
-.carta-digital {
-  padding: 20px 15px 40px 15px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
+      function plural(valor, singular, pluralForma) {
+        return `${valor} ${valor === 1 ? singular : pluralForma}`;
+      }
 
-.envelope {
-  width: 100%;
-  max-width: 600px;
-  background: #fdfcf0;
-  padding: 30px 25px;
-  border-left: 5px solid var(--cor-primaria);
-  box-shadow: 8px 8px 0px var(--cor-secundaria);
-  font-family: "Georgia", serif;
-  line-height: 1.6;
-}
+      function formatarResumo(dataInicial) {
+        const agora = new Date();
+        if (agora <= dataInicial) {
+          return "0 dias";
+        }
 
-.envelope h2 {
-  margin-bottom: 15px;
-  color: var(--cor-texto);
-}
+        const diferencaMs = agora - dataInicial;
+        const totalDias = Math.floor(diferencaMs / (1000 * 60 * 60 * 24));
 
-.envelope p {
-  margin-bottom: 15px;
-  text-align: justify;
-}
+        let anos = agora.getFullYear() - dataInicial.getFullYear();
+        let meses = agora.getMonth() - dataInicial.getMonth();
+        let dias = agora.getDate() - dataInicial.getDate();
 
-/* Galeria Automática */
-.galeria {
-  padding: 15px;
-  width: 100%;
-  max-width: 1200px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-  margin-bottom: 50px;
-}
+        if (dias < 0) {
+          meses -= 1;
+          const ultimoDiaMesAnterior = new Date(
+            agora.getFullYear(),
+            agora.getMonth(),
+            0
+          ).getDate();
+          dias += ultimoDiaMesAnterior;
+        }
+        if (meses < 0) {
+          meses += 12;
+          anos -= 1;
+        }
 
-.foto-card {
-  background: white;
-  padding: 10px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-  border: 1px solid #eee;
-  text-align: center;
-  border-radius: 4px;
-}
+        const totalMeses = anos * 12 + meses;
 
-.foto-card img {
-  width: 100%;
-  height: auto;
-  max-height: 400px;
-  object-fit: cover;
-  border-radius: 2px;
-}
+        if (anos >= 1) {
+          if (meses > 0) {
+            return `${plural(anos, "ano", "anos")} e ${plural(meses, "mês", "meses")}`;
+          }
+          return plural(anos, "ano", "anos");
+        }
 
-.legenda {
-  margin-top: 10px;
-  font-style: italic;
-  font-size: 0.85rem;
-}
+        if (totalMeses >= 1) {
+          return plural(totalMeses, "mês", "meses");
+        }
 
-footer {
-  padding: 30px;
-  color: var(--cor-texto);
-  font-weight: bold;
-}
+        return plural(totalDias, "dia", "dias");
+      }
 
-/* --- RESPONSIVIDADE MOBILE --- */
-@media (max-width: 600px) {
-  .hero-text {
-    width: 92%;
-    padding: 18px 12px;
-  }
+      function formatarDiasHorasSegundos(dataInicial) {
+        const agora = new Date();
+        const diferenca = Math.max(0, agora - dataInicial);
 
-  h1 {
-    font-size: 1.35rem;
-  }
+        const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+        const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+        const segundos = Math.floor((diferenca / 1000) % 60);
 
-  .contador {
-    font-size: 0.82rem;
-    padding: 10px 10px;
-  }
+        return `${plural(dias, "dia", "dias")}, ${horas}h ${minutos}m ${segundos}s`;
+      }
 
-  .avatar-container {
-    margin-top: -60px;
-    margin-bottom: 10px;
-    justify-content: center;
-  }
+      function renderizarContador(id, prefixo, dataInicial) {
+        const el = document.getElementById(id);
+        const detalhado = Boolean(mostrarDiasHorasSegundos[id]);
+        const textoTempo = detalhado
+          ? formatarDiasHorasSegundos(dataInicial)
+          : formatarResumo(dataInicial);
 
-  .envelope {
-    padding: 20px 15px;
-    font-size: 0.95rem;
-  }
+        el.innerHTML = `${prefixo}<br><strong>${textoTempo}</strong>`;
+        el.setAttribute("aria-pressed", detalhado ? "true" : "false");
+        el.classList.toggle("expandido", detalhado);
+      }
 
-  .galeria {
-    grid-template-columns: 1fr;
-    padding: 10px;
-  }
-}
+      function atualizarContadores() {
+        renderizarContador(
+          "timer-conquista",
+          "Conquistando seu coração há:",
+          dataConquista
+        );
+        renderizarContador(
+          "timer-namoro",
+          "💍 Namorando oficialmente há:",
+          dataNamoro
+        );
+      }
+
+      function configurarCliques() {
+        Object.keys(mostrarDiasHorasSegundos).forEach((id) => {
+          const el = document.getElementById(id);
+          el.addEventListener("click", () => {
+            mostrarDiasHorasSegundos[id] = !mostrarDiasHorasSegundos[id];
+            atualizarContadores();
+          });
+          el.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              mostrarDiasHorasSegundos[id] = !mostrarDiasHorasSegundos[id];
+              atualizarContadores();
+            }
+          });
+        });
+      }
+
+      configurarCliques();
+      atualizarContadores();
+      setInterval(atualizarContadores, 1000);
+    </script>
+  </body>
+</html>

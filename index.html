@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Para a minha Namorada ❤️</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
     <header id="capa">
@@ -19,7 +20,7 @@
             role="button"
             tabindex="0"
             aria-pressed="false"
-            title="Clique para alternar entre anos/meses e dias, horas e segundos"
+            title="Clique para alternar entre o resumo e dias, horas e segundos"
           >
             Calculando tempo de história...
           </div>
@@ -29,7 +30,7 @@
             role="button"
             tabindex="0"
             aria-pressed="false"
-            title="Clique para alternar entre anos/meses e dias, horas e segundos"
+            title="Clique para alternar entre o resumo e dias, horas e segundos"
           >
             Calculando tempo de namoro...
           </div>
@@ -40,7 +41,60 @@
 
     <main>
       <div class="avatar-container">
-        <img src="imagens/capa.jpg" alt="Nossa Foto" class="avatar-whatsapp" />
+        <audio id="audio-player" preload="metadata"></audio>
+
+        <button
+          type="button"
+          class="avatar-vinil-btn"
+          id="btn-vinil-musica"
+          aria-expanded="false"
+          aria-controls="janelinha-musica"
+          aria-label="Abrir ou fechar player de música"
+          title="Clique para abrir/fechar a janelinha de música"
+        >
+          <img src="imagens/perfil.jpg" alt="Nossa Foto" class="avatar-whatsapp" />
+        </button>
+
+        <div
+          class="janelinha-musica"
+          id="janelinha-musica"
+          role="region"
+          aria-label="Controles de música"
+          hidden
+        >
+          <img
+            src="imagens/perfil.jpg"
+            alt="Capa da música"
+            class="capa-faixa-mini"
+            id="capa-faixa-mini"
+          />
+          <div class="corpo-janelinha">
+            <div class="janelinha-topo">
+              <span class="faixa-linha-unica" id="faixa-atual">
+                Música 1 – Artista 1
+              </span>
+              <button
+                type="button"
+                class="btn-fechar-janelinha"
+                id="btn-fechar-janelinha"
+                aria-label="Fechar janelinha de música"
+              >
+                ✕
+              </button>
+            </div>
+            <div class="controles-musica">
+              <button type="button" class="btn-controle" id="btn-voltar" aria-label="Música anterior">
+                |◀
+              </button>
+              <button type="button" class="btn-controle" id="btn-play-pause" aria-label="Pausar ou tocar">
+                ▶
+              </button>
+              <button type="button" class="btn-controle" id="btn-pular" aria-label="Próxima música">
+                ▶|
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <section class="mensagem">
@@ -83,161 +137,98 @@
         </div>
       </section>
 
-      <section class="galeria">
-        <div class="foto-card">
-          <img src="imagens/1.jpg" alt="Momento nosso" />
-          <p class="legenda">Amo cada detalhe seu ✨</p>
-        </div>
+      <div class="mural-header">
+        <h2>Nosso Mural</h2>
+        <p>Clique em qualquer foto para abrir em destaque</p>
+      </div>
 
-        <div class="foto-card">
-          <img src="imagens/2.jpg" alt="Momento nosso" />
-          <p class="legenda">O seu sorriso continua sendo o meu favorito 😍</p>
-        </div>
-
-        <div class="foto-card">
-          <img src="imagens/3.jpg" alt="Momento nosso" />
-          <p class="legenda">Sempre maravilhosa, em qualquer momento ❤️</p>
-        </div>
-
-        <div class="foto-card">
-          <img src="imagens/4.jpg" alt="Momento nosso" />
-          <p class="legenda">Foto do nosso primeiro day use</p>
-        </div>
-
-        <div class="foto-card">
-          <img src="imagens/5.jpg" alt="Momento nosso" />
-          <p class="legenda">Minha parceira para todas as horas 💖</p>
-        </div>
-
-        <div class="foto-card">
-          <img src="imagens/6.jpg" alt="Momento nosso" />
-          <p class="legenda">Uma das nossas primeiras fotos</p>
-        </div>
-
-        <div class="foto-card">
-          <img src="imagens/7.jpg" alt="Momento nosso" />
-          <p class="legenda">
-            A dona do meu coração e dos meus melhores sorrisos (foto que eu
-            sempre vejo)
-          </p>
-        </div>
-
-        <div class="foto-card">
-          <img src="imagens/8.jpg" alt="Momento nosso" />
-          <p class="legenda">Por mais e mais momentos assim coladinhos 💕</p>
-        </div>
-
-        <div class="foto-card">
-          <img src="imagens/9.jpg" alt="Momento nosso" />
-          <p class="legenda">Tem que ter pelo menos uma foto "zoada" 🌹</p>
-        </div>
-
-        <div class="foto-card">
-          <img src="imagens/10.jpg" alt="Momento nosso" />
-          <p class="legenda">Nossa história está só começando... Te amo! 💍</p>
-        </div>
-      </section>
+      <section class="galeria" id="galeria"></section>
     </main>
 
+    <button
+      type="button"
+      class="aba-poemas-toggle"
+      id="btn-abrir-poemas"
+      aria-controls="drawer-poemas"
+      aria-expanded="false"
+    >
+      <span>📜</span>
+      <span>Poemas</span>
+    </button>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <aside
+      class="drawer-poemas"
+      id="drawer-poemas"
+      aria-label="Poemas para Duda"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div>
+          <h3>Poemas para você</h3>
+          <small>Mini cards especiais</small>
+        </div>
+        <button
+          type="button"
+          class="btn-fechar-drawer"
+          id="btn-fechar-poemas"
+          aria-label="Fechar aba de poemas"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="lista-poemas" id="lista-poemas"></div>
+    </aside>
+
+    <div
+      class="foto-modal"
+      id="foto-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-titulo-foto"
+      hidden
+    >
+      <div class="foto-modal-conteudo">
+        <button
+          type="button"
+          class="modal-fechar"
+          id="btn-fechar-modal"
+          aria-label="Fechar foto"
+        >
+          ✕
+        </button>
+
+        <button
+          type="button"
+          class="modal-nav modal-prev"
+          id="btn-foto-anterior"
+          aria-label="Foto anterior"
+        >
+          ‹
+        </button>
+
+        <div class="foto-modal-midia">
+          <img id="modal-imagem" src="" alt="" />
+        </div>
+
+        <button
+          type="button"
+          class="modal-nav modal-next"
+          id="btn-foto-proxima"
+          aria-label="Próxima foto"
+        >
+          ›
+        </button>
+
+        <div class="foto-modal-texto">
+          <h3 id="modal-titulo-foto"></h3>
+          <p id="modal-descricao-foto"></p>
+        </div>
+      </div>
+    </div>
+
     <footer>Feito com ❤️ por João</footer>
-
-    <script>
-      const dataConquista = new Date(2025, 6, 14, 0, 0, 0);
-      const dataNamoro = new Date(2026, 4, 3, 0, 0, 0);
-
-      const mostrarDiasHorasSegundos = {
-        "timer-conquista": false,
-        "timer-namoro": false,
-      };
-
-      function plural(valor, singular, pluralForma) {
-        return `${valor} ${valor === 1 ? singular : pluralForma}`;
-      }
-
-      function formatarAnosEMeses(dataInicial) {
-        const agora = new Date();
-        if (agora <= dataInicial) {
-          return "0 meses";
-        }
-
-        let anos = agora.getFullYear() - dataInicial.getFullYear();
-        let meses = agora.getMonth() - dataInicial.getMonth();
-        let dias = agora.getDate() - dataInicial.getDate();
-
-        if (dias < 0) {
-          meses -= 1;
-        }
-        if (meses < 0) {
-          meses += 12;
-          anos -= 1;
-        }
-
-        if (anos > 0 && meses > 0) {
-          return `${plural(anos, "ano", "anos")} e ${plural(meses, "mês", "meses")}`;
-        }
-        if (anos > 0) {
-          return plural(anos, "ano", "anos");
-        }
-        return plural(meses, "mês", "meses");
-      }
-
-      function formatarDiasHorasSegundos(dataInicial) {
-        const agora = new Date();
-        const diferenca = Math.max(0, agora - dataInicial);
-
-        const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-        const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
-        const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
-        const segundos = Math.floor((diferenca / 1000) % 60);
-
-        return `${plural(dias, "dia", "dias")}, ${horas}h ${minutos}m ${segundos}s`;
-      }
-
-      function renderizarContador(id, prefixo, dataInicial) {
-        const el = document.getElementById(id);
-        const detalhado = Boolean(mostrarDiasHorasSegundos[id]);
-        const textoTempo = detalhado
-          ? formatarDiasHorasSegundos(dataInicial)
-          : formatarAnosEMeses(dataInicial);
-
-        el.innerHTML = `${prefixo}<br><strong>${textoTempo}</strong>`;
-        el.setAttribute("aria-pressed", detalhado ? "true" : "false");
-        el.classList.toggle("expandido", detalhado);
-      }
-
-      function atualizarContadores() {
-        renderizarContador(
-          "timer-conquista",
-          "Conquistando seu coração há:",
-          dataConquista
-        );
-        renderizarContador(
-          "timer-namoro",
-          "💍 Namorando oficialmente há:",
-          dataNamoro
-        );
-      }
-
-      function configurarCliques() {
-        Object.keys(mostrarDiasHorasSegundos).forEach((id) => {
-          const el = document.getElementById(id);
-          el.addEventListener("click", () => {
-            mostrarDiasHorasSegundos[id] = !mostrarDiasHorasSegundos[id];
-            atualizarContadores();
-          });
-          el.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              mostrarDiasHorasSegundos[id] = !mostrarDiasHorasSegundos[id];
-              atualizarContadores();
-            }
-          });
-        });
-      }
-
-      configurarCliques();
-      atualizarContadores();
-      setInterval(atualizarContadores, 1000);
-    </script>
   </body>
 </html>

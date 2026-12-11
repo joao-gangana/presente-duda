@@ -21,6 +21,18 @@ const playlist = [
     capa: "utils/imagens/perfil.jpg",
     src: "utils/mp3/Falando_Segredo.mp3",
   },
+  {
+    nome: "Puxa Agarra e Beija (Ao Vivo)",
+    artista: "Turma do Pagode",
+    capa: "utils/imagens/perfil.jpg",
+    src: "utils/mp3/Puxa_Agarra_e_Beija.mp3",
+  },
+  {
+    nome: "Brinda Aê (Ao Vivo)",
+    artista: "Grupo Menos É Mais",
+    capa: "utils/imagens/perfil.jpg",
+    src: "utils/mp3/Brinda_ae.mp3",
+  },
 ];
 
 // 21 fotos (utils/imagens/1.jpg a utils/imagens/21.jpg) e por último utils/imagens/banner.jpg

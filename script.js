@@ -1,5 +1,5 @@
-const dataConquista = new Date(2025, 6, 14, 0, 0, 0);
-const dataNamoro = new Date(2026, 4, 3, 0, 0, 0);
+const dataConquista = new Date(2025, 6, 14, 0, 0, 0); // 14/07/2025
+const dataNamoro = new Date(2026, 4, 3, 0, 0, 0);    // 03/05/2026 (mês 4 = maio)
 
 // Coloque os arquivos dentro de mp3/ e ajuste título, artista e capa opcional
 const playlist = [
@@ -345,9 +345,224 @@ function alternarDrawerPoemas(abrir) {
   document.body.classList.toggle("drawer-aberto", abrir);
 }
 
-btnAbrirPoemas.addEventListener("click", () => alternarDrawerPoemas(true));
 btnFecharPoemas.addEventListener("click", () => alternarDrawerPoemas(false));
 drawerBackdropEl.addEventListener("click", () => alternarDrawerPoemas(false));
+
+// --- ARRASTAR E SOLTAR (PC + CELULAR) ---
+function aplicarEncaixeMagnetico(elemento) {
+  const rect = elemento.getBoundingClientRect();
+  const centroX = rect.left + rect.width / 2;
+  const centroY = rect.top + rect.height / 2;
+
+  const distEsquerda = centroX;
+  const distDireita = window.innerWidth - centroX;
+  const distTopo = centroY;
+  const distBaixo = window.innerHeight - centroY;
+
+  const menorDist = Math.min(distEsquerda, distDireita, distTopo, distBaixo);
+
+  const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+  const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
+  const leftClamped = Math.min(Math.max(8, rect.left), maxLeft);
+  const topClamped = Math.min(Math.max(8, rect.top), maxTop);
+
+  elemento.style.position = "fixed";
+  elemento.style.transform = "none";
+  elemento.style.transition =
+    "left 0.22s cubic-bezier(0.22, 1, 0.36, 1), right 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
+
+  elemento.classList.remove(
+    "solto",
+    "grudado-esquerda",
+    "grudado-direita",
+    "grudado-topo",
+    "grudado-baixo"
+  );
+
+  if (menorDist === distEsquerda) {
+    elemento.style.left = "0px";
+    elemento.style.right = "auto";
+    elemento.style.top = `${topClamped}px`;
+    elemento.style.bottom = "auto";
+    elemento.classList.add("grudado-esquerda");
+  } else if (menorDist === distDireita) {
+    elemento.style.left = "auto";
+    elemento.style.right = "0px";
+    elemento.style.top = `${topClamped}px`;
+    elemento.style.bottom = "auto";
+    elemento.classList.add("grudado-direita");
+  } else if (menorDist === distTopo) {
+    elemento.style.left = `${leftClamped}px`;
+    elemento.style.right = "auto";
+    elemento.style.top = "0px";
+    elemento.style.bottom = "auto";
+    elemento.classList.add("grudado-topo");
+  } else {
+    elemento.style.left = `${leftClamped}px`;
+    elemento.style.right = "auto";
+    elemento.style.top = "auto";
+    elemento.style.bottom = "0px";
+    elemento.classList.add("grudado-baixo");
+  }
+
+  setTimeout(() => {
+    elemento.style.transition = "";
+  }, 240);
+}
+
+function tornarArrastavel(
+  elemento,
+  { onClique, ignorarSeletor = "", magnetico = false } = {}
+) {
+  if (!elemento) return;
+
+  let arrastando = false;
+  let moveuSuficiente = false;
+  let offsetX = 0;
+  let offsetY = 0;
+  let inicioX = 0;
+  let inicioY = 0;
+  let ponteiroAtivo = null;
+  let suprimirProximoClique = false;
+
+  const LIMIAR_ARRASTO = 6;
+  const MARGEM = 8;
+
+  function prepararCoordenadasLeftTop() {
+    const rect = elemento.getBoundingClientRect();
+    elemento.style.position = "fixed";
+    elemento.style.left = `${rect.left}px`;
+    elemento.style.top = `${rect.top}px`;
+    elemento.style.right = "auto";
+    elemento.style.bottom = "auto";
+    elemento.style.transform = "none";
+    elemento.style.transition = "none";
+  }
+
+  function limitarDentroDaTela(left, top) {
+    const rect = elemento.getBoundingClientRect();
+    const maxLeft = Math.max(MARGEM, window.innerWidth - rect.width - MARGEM);
+    const maxTop = Math.max(MARGEM, window.innerHeight - rect.height - MARGEM);
+
+    return {
+      left: Math.min(Math.max(MARGEM, left), maxLeft),
+      top: Math.min(Math.max(MARGEM, top), maxTop),
+    };
+  }
+
+  elemento.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") {
+      return;
+    }
+    if (ignorarSeletor && e.target.closest(ignorarSeletor)) {
+      return;
+    }
+
+    prepararCoordenadasLeftTop();
+    const rect = elemento.getBoundingClientRect();
+
+    ponteiroAtivo = e.pointerId;
+    arrastando = true;
+    moveuSuficiente = false;
+    inicioX = e.clientX;
+    inicioY = e.clientY;
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+
+    elemento.setPointerCapture(e.pointerId);
+  });
+
+  elemento.addEventListener("pointermove", (e) => {
+    if (!arrastando || e.pointerId !== ponteiroAtivo) return;
+
+    const dx = e.clientX - inicioX;
+    const dy = e.clientY - inicioY;
+
+    if (!moveuSuficiente && Math.hypot(dx, dy) >= LIMIAR_ARRASTO) {
+      moveuSuficiente = true;
+      elemento.classList.add("arrastando");
+      if (magnetico) {
+        elemento.classList.remove(
+          "grudado-esquerda",
+          "grudado-direita",
+          "grudado-topo",
+          "grudado-baixo"
+        );
+        elemento.classList.add("solto");
+      }
+    }
+
+    if (moveuSuficiente) {
+      const novaPos = limitarDentroDaTela(
+        e.clientX - offsetX,
+        e.clientY - offsetY
+      );
+      elemento.style.left = `${novaPos.left}px`;
+      elemento.style.top = `${novaPos.top}px`;
+    }
+  });
+
+  function finalizarArrasto(e) {
+    if (!arrastando || e.pointerId !== ponteiroAtivo) return;
+
+    arrastando = false;
+    elemento.classList.remove("arrastando");
+
+    if (elemento.hasPointerCapture(e.pointerId)) {
+      elemento.releasePointerCapture(e.pointerId);
+    }
+    ponteiroAtivo = null;
+
+    if (moveuSuficiente) {
+      if (magnetico) {
+        aplicarEncaixeMagnetico(elemento);
+      }
+      suprimirProximoClique = true;
+      setTimeout(() => {
+        suprimirProximoClique = false;
+      }, 0);
+    } else if (typeof onClique === "function") {
+      onClique();
+    }
+  }
+
+  elemento.addEventListener("pointerup", finalizarArrasto);
+  elemento.addEventListener("pointercancel", finalizarArrasto);
+
+  elemento.addEventListener(
+    "click",
+    (e) => {
+      if (suprimirProximoClique) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    },
+    true
+  );
+
+  window.addEventListener("resize", () => {
+    if (elemento.style.position === "fixed") {
+      if (magnetico) {
+        aplicarEncaixeMagnetico(elemento);
+      } else if (elemento.style.left) {
+        const atualLeft = parseFloat(elemento.style.left) || MARGEM;
+        const atualTop = parseFloat(elemento.style.top) || MARGEM;
+        const ajustado = limitarDentroDaTela(atualLeft, atualTop);
+        elemento.style.left = `${ajustado.left}px`;
+        elemento.style.top = `${ajustado.top}px`;
+      }
+    }
+  });
+}
+
+tornarArrastavel(btnAbrirPoemas, {
+  onClique: () => alternarDrawerPoemas(true),
+  magnetico: true,
+});
+
+tornarArrastavel(janelinhaMusica, {
+  ignorarSeletor: "button, .btn-controle, .btn-fechar-janelinha",
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {

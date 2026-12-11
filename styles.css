@@ -232,7 +232,15 @@ main {
   align-items: center;
   gap: 10px;
   color: #f3f3f3;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   z-index: 45;
+}
+
+.janelinha-musica.arrastando {
+  cursor: grabbing;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
 }
 
 .janelinha-musica[hidden] {
@@ -246,6 +254,7 @@ main {
   object-fit: cover;
   flex-shrink: 0;
   display: block;
+  pointer-events: none;
 }
 
 .corpo-janelinha {
@@ -450,7 +459,7 @@ main {
   display: none;
 }
 
-/* --- ABA LATERAL DE POEMAS (MINI CARDS) --- */
+/* --- ABA LATERAL DE POEMAS (MINI CARDS + ÍMÃ NAS 4 BORDAS) --- */
 .aba-poemas-toggle {
   position: fixed;
   right: 0;
@@ -463,7 +472,9 @@ main {
   border-radius: 16px 0 0 16px;
   padding: 12px 12px;
   box-shadow: -4px 6px 18px rgba(255, 77, 109, 0.28);
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -476,6 +487,31 @@ main {
 .aba-poemas-toggle:hover {
   padding-right: 16px;
   background: var(--cor-primaria-escura);
+}
+
+.aba-poemas-toggle.arrastando {
+  cursor: grabbing;
+  box-shadow: 0 10px 24px rgba(217, 4, 41, 0.36);
+}
+
+.aba-poemas-toggle.solto {
+  border-radius: 16px;
+}
+
+.aba-poemas-toggle.grudado-direita {
+  border-radius: 16px 0 0 16px;
+}
+
+.aba-poemas-toggle.grudado-esquerda {
+  border-radius: 0 16px 16px 0;
+}
+
+.aba-poemas-toggle.grudado-topo {
+  border-radius: 0 0 16px 16px;
+}
+
+.aba-poemas-toggle.grudado-baixo {
+  border-radius: 16px 16px 0 0;
 }
 
 .drawer-backdrop {

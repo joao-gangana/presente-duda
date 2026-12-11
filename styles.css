@@ -410,22 +410,60 @@ main {
 
 .btn-controle.ativo {
   color: #ffffff;
+  background: transparent;
+}
+
+.btn-aleatorio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-aleatorio svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.indicador-aleatorio {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: currentColor;
+  display: none;
+  pointer-events: none;
+}
+
+.btn-aleatorio.ativo .indicador-aleatorio {
+  display: block;
 }
 
 .btn-repetir {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-repetir svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .indicador-repetir {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -48%);
   display: none;
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  color: #ffffff;
+  color: currentColor;
 }
 
 .btn-repetir.modo-playlist .indicador-repetir {
@@ -434,6 +472,7 @@ main {
   height: 4px;
   border-radius: 50%;
   background: currentColor;
+  transform: translate(-50%, -50%);
 }
 
 .btn-repetir.modo-um .indicador-repetir {

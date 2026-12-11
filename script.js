@@ -193,6 +193,7 @@ const btnVoltar = document.getElementById("btn-voltar");
 const btnPlayPause = document.getElementById("btn-play-pause");
 const btnPular = document.getElementById("btn-pular");
 const btnRepetir = document.getElementById("btn-repetir");
+const indicadorRepetirEl = document.getElementById("indicador-repetir");
 const faixaAtualEl = document.getElementById("faixa-atual");
 const capaFaixaMiniEl = document.getElementById("capa-faixa-mini");
 const barraProgressoEl = document.getElementById("barra-progresso");
@@ -204,7 +205,7 @@ const tempoTotalEl = document.getElementById("tempo-total");
 
 let indiceMusica = 0;
 let modoAleatorio = false;
-// 0 = sem repetir, 1 = repetir faixa atual, 2 = repetir playlist
+// 0 = desligado, 1 = repetir playlist (ponto no centro), 2 = repetir só a música atual (1 no centro)
 let modoRepetir = 0;
 let arrastandoBarra = false;
 
@@ -324,11 +325,18 @@ function atualizarEstadoVisualMusica() {
   btnAleatorio.setAttribute("aria-pressed", modoAleatorio ? "true" : "false");
 
   btnRepetir.classList.toggle("ativo", modoRepetir > 0);
+  btnRepetir.classList.toggle("modo-playlist", modoRepetir === 1);
+  btnRepetir.classList.toggle("modo-um", modoRepetir === 2);
   btnRepetir.setAttribute("aria-pressed", modoRepetir > 0 ? "true" : "false");
+
+  if (indicadorRepetirEl) {
+    indicadorRepetirEl.textContent = modoRepetir === 2 ? "1" : "";
+  }
+
   if (modoRepetir === 1) {
-    btnRepetir.title = "Repetir: faixa atual";
-  } else if (modoRepetir === 2) {
     btnRepetir.title = "Repetir: playlist";
+  } else if (modoRepetir === 2) {
+    btnRepetir.title = "Repetir: esta música";
   } else {
     btnRepetir.title = "Repetir: desligado";
   }
@@ -504,14 +512,14 @@ audioPlayer.addEventListener("timeupdate", () => {
 audioPlayer.addEventListener("play", atualizarEstadoVisualMusica);
 audioPlayer.addEventListener("pause", atualizarEstadoVisualMusica);
 audioPlayer.addEventListener("ended", () => {
-  if (modoRepetir === 1) {
+  if (modoRepetir === 2) {
     audioPlayer.currentTime = 0;
     audioPlayer.play().catch(() => {});
     return;
   }
   if (
     playlist.length > 1 &&
-    (modoAleatorio || modoRepetir === 2 || indiceMusica < playlist.length - 1)
+    (modoAleatorio || modoRepetir === 1 || indiceMusica < playlist.length - 1)
   ) {
     carregarMusica(proximoIndiceMusica(), true);
   } else {

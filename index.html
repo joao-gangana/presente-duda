@@ -10,7 +10,20 @@
   <body>
     <header id="capa">
       <div class="hero-text">
-        <h1>Para a minha Namorada ❤️</h1>
+        <h1>
+          Para a minha Namorada
+          <button
+            type="button"
+            class="gatilho-coracao-poemas"
+            id="btn-toggle-poemas"
+            aria-expanded="false"
+            aria-controls="btn-abrir-poemas"
+            aria-label="Mostrar ou esconder botão de poemas"
+            title="Poemas"
+          >
+            ❤️
+          </button>
+        </h1>
         <p>Meu amor, minha parceira e a minha melhor escolha todos os dias.</p>
 
         <div class="contador-container">
@@ -50,9 +63,9 @@
           aria-expanded="false"
           aria-controls="janelinha-musica"
           aria-label="Abrir ou fechar player de música"
-          title="Clique para abrir/fechar a janelinha de música"
+          title="Clique para abrir/fechar a janelinha ou segure para pausar"
         >
-          <img src="imagens/perfil.jpg" alt="Nossa Foto" class="avatar-whatsapp" />
+          <img src="utils/imagens/perfil.jpg" alt="Nossa Foto" class="avatar-whatsapp" />
         </button>
 
         <div
@@ -63,7 +76,7 @@
           hidden
         >
           <img
-            src="imagens/perfil.jpg"
+            src="utils/imagens/perfil.jpg"
             alt="Capa da música"
             class="capa-faixa-mini"
             id="capa-faixa-mini"
@@ -71,7 +84,7 @@
           <div class="corpo-janelinha">
             <div class="janelinha-topo">
               <span class="faixa-linha-unica" id="faixa-atual">
-                Música 1 – Artista 1
+                Amor – Emmanuel Cortes
               </span>
               <button
                 type="button"
@@ -82,15 +95,66 @@
                 ✕
               </button>
             </div>
+
+            <div class="barra-progresso-wrap">
+              <div
+                class="barra-progresso"
+                id="barra-progresso"
+                role="slider"
+                tabindex="0"
+                aria-label="Progresso da música"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="barra-progresso-preenchida" id="barra-progresso-preenchida"></div>
+              </div>
+              <div class="tempos-musica">
+                <span id="tempo-atual">0:00</span>
+                <span id="tempo-total">0:00</span>
+              </div>
+            </div>
+
             <div class="controles-musica">
-              <button type="button" class="btn-controle" id="btn-voltar" aria-label="Música anterior">
+              <button
+                type="button"
+                class="btn-controle"
+                id="btn-aleatorio"
+                aria-label="Aleatório"
+                aria-pressed="false"
+                title="Aleatório"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 3 21 3 21 8"></polyline>
+                  <line x1="4" y1="20" x2="21" y2="3"></line>
+                  <polyline points="21 16 21 21 16 21"></polyline>
+                  <line x1="15" y1="15" x2="21" y2="21"></line>
+                  <line x1="4" y1="4" x2="9" y2="9"></line>
+                </svg>
+              </button>
+              <button type="button" class="btn-controle" id="btn-voltar" aria-label="Música anterior" title="Anterior">
                 |◀
               </button>
-              <button type="button" class="btn-controle" id="btn-play-pause" aria-label="Pausar ou tocar">
+              <button type="button" class="btn-controle btn-play-destaque" id="btn-play-pause" aria-label="Pausar ou tocar" title="Play/Pause">
                 ▶
               </button>
-              <button type="button" class="btn-controle" id="btn-pular" aria-label="Próxima música">
+              <button type="button" class="btn-controle" id="btn-pular" aria-label="Próxima música" title="Próxima">
                 ▶|
+              </button>
+              <button
+                type="button"
+                class="btn-controle"
+                id="btn-repetir"
+                aria-label="Repetir"
+                aria-pressed="false"
+                title="Repetir"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
               </button>
             </div>
           </div>
@@ -151,6 +215,7 @@
       id="btn-abrir-poemas"
       aria-controls="drawer-poemas"
       aria-expanded="false"
+      hidden
     >
       <span>📜</span>
       <span>Poemas</span>

@@ -1,34 +1,34 @@
 const dataConquista = new Date(2025, 6, 14, 0, 0, 0); // 14/07/2025
 const dataNamoro = new Date(2026, 4, 3, 0, 0, 0);    // 03/05/2026 (mês 4 = maio)
 
-// Coloque os arquivos dentro de mp3/ e ajuste título, artista e capa opcional
+// Arquivos dentro de utils/mp3/ e capas em utils/imagens/
 const playlist = [
   {
-    nome: "Música 1",
-    artista: "Artista 1",
-    capa: "imagens/perfil.jpg",
-    src: "mp3/musica1.mp3",
+    nome: "Amor",
+    artista: "Emmanuel Cortes",
+    capa: "utils/imagens/perfil.jpg",
+    src: "utils/mp3/amor.mp3",
   },
   {
-    nome: "Música 2",
-    artista: "Artista 2",
-    capa: "imagens/perfil.jpg",
-    src: "mp3/musica2.mp3",
+    nome: "Bebe e Vem Me Procurar",
+    artista: "Turma do Pagode e Menos É Mais",
+    capa: "utils/imagens/perfil.jpg",
+    src: "utils/mp3/Bebe_e_Vem_Me_Procurar.mp3",
   },
   {
-    nome: "Música 3",
-    artista: "Artista 3",
-    capa: "imagens/perfil.jpg",
-    src: "mp3/musica3.mp3",
+    nome: "Falando Segredo",
+    artista: "Art Popular",
+    capa: "utils/imagens/perfil.jpg",
+    src: "utils/mp3/Falando_Segredo.mp3",
   },
 ];
 
-// 21 fotos (imagens/1.jpg a imagens/21.jpg) e por último imagens/banner.jpg
+// 21 fotos (utils/imagens/1.jpg a utils/imagens/21.jpg) e por último utils/imagens/banner.jpg
 const fotosGaleria = [
   ...Array.from({ length: 21 }, (_, i) => {
     const numero = i + 1;
     return {
-      src: `imagens/${numero}.jpg`,
+      src: `utils/imagens/${numero}.jpg`,
       alt: `Momento nosso ${numero}`,
       titulo: `Momento #${numero}`,
       texto: "Escreva aqui o que você pensou quando viu ou escolheu essa foto.",
@@ -36,7 +36,7 @@ const fotosGaleria = [
     };
   }),
   {
-    src: "imagens/banner.jpg",
+    src: "utils/imagens/banner.jpg",
     alt: "Banner especial",
     titulo: "Banner especial",
     texto: "Escreva aqui o que você pensou para esse banner especial.",
@@ -170,42 +170,189 @@ function configurarCliquesContadores() {
   });
 }
 
-// --- FOTO VINIL + JANELINHA FLUTUANTE DE MÚSICA (PASTA mp3/) ---
+// --- FOTO VINIL + JANELINHA FLUTUANTE DE MÚSICA (PASTA utils/mp3/) ---
 const audioPlayer = document.getElementById("audio-player");
 const btnVinilMusica = document.getElementById("btn-vinil-musica");
+const fotoVinilImg = btnVinilMusica ? btnVinilMusica.querySelector(".avatar-whatsapp") : null;
 const janelinhaMusica = document.getElementById("janelinha-musica");
 const btnFecharJanelinha = document.getElementById("btn-fechar-janelinha");
+const btnAleatorio = document.getElementById("btn-aleatorio");
 const btnVoltar = document.getElementById("btn-voltar");
 const btnPlayPause = document.getElementById("btn-play-pause");
 const btnPular = document.getElementById("btn-pular");
+const btnRepetir = document.getElementById("btn-repetir");
 const faixaAtualEl = document.getElementById("faixa-atual");
 const capaFaixaMiniEl = document.getElementById("capa-faixa-mini");
+const barraProgressoEl = document.getElementById("barra-progresso");
+const barraProgressoPreenchidaEl = document.getElementById(
+  "barra-progresso-preenchida"
+);
+const tempoAtualEl = document.getElementById("tempo-atual");
+const tempoTotalEl = document.getElementById("tempo-total");
 
 let indiceMusica = 0;
+let modoAleatorio = false;
+// 0 = sem repetir, 1 = repetir faixa atual, 2 = repetir playlist
+let modoRepetir = 0;
+let arrastandoBarra = false;
+
+// Giro contínuo via JS + alinhamento suave em 0deg quando pausa/termina
+let anguloAtual = 0;
+let ultimoFrameTempo = null;
+let animacaoVinilId = null;
+let voltandoAoZero = false;
+const VELOCIDADE_GRAUS_POR_SEG = 52;
+
+function aplicarAnguloVinil(graus) {
+  anguloAtual = graus;
+  if (fotoVinilImg) {
+    fotoVinilImg.style.transform = `rotate(${anguloAtual}deg)`;
+  }
+}
+
+function animarVinil(timestamp) {
+  if (ultimoFrameTempo === null) {
+    ultimoFrameTempo = timestamp;
+  }
+  const dt = (timestamp - ultimoFrameTempo) / 1000;
+  ultimoFrameTempo = timestamp;
+
+  if (!audioPlayer.paused && !audioPlayer.ended) {
+    voltandoAoZero = false;
+    aplicarAnguloVinil(anguloAtual + VELOCIDADE_GRAUS_POR_SEG * dt);
+    animacaoVinilId = requestAnimationFrame(animarVinil);
+    return;
+  }
+
+  if (voltandoAoZero) {
+    const alvo = Math.ceil(anguloAtual / 360) * 360;
+    const diferenca = alvo - anguloAtual;
+
+    if (diferenca <= 0.6) {
+      aplicarAnguloVinil(0);
+      voltandoAoZero = false;
+      animacaoVinilId = null;
+      ultimoFrameTempo = null;
+      return;
+    }
+
+    const passo = Math.max(diferenca * 0.14, 180 * dt);
+    aplicarAnguloVinil(Math.min(alvo, anguloAtual + passo));
+    animacaoVinilId = requestAnimationFrame(animarVinil);
+    return;
+  }
+
+  animacaoVinilId = null;
+  ultimoFrameTempo = null;
+}
+
+function iniciarGiroVinil() {
+  voltandoAoZero = false;
+  ultimoFrameTempo = null;
+  if (!animacaoVinilId) {
+    animacaoVinilId = requestAnimationFrame(animarVinil);
+  }
+}
+
+function alinharVinilAoFim() {
+  voltandoAoZero = true;
+  ultimoFrameTempo = null;
+  if (!animacaoVinilId) {
+    animacaoVinilId = requestAnimationFrame(animarVinil);
+  }
+}
+
+function formatarDuracao(segundos) {
+  if (!Number.isFinite(segundos) || segundos < 0) return "0:00";
+  const mins = Math.floor(segundos / 60);
+  const segs = Math.floor(segundos % 60);
+  return `${mins}:${segs < 10 ? "0" : ""}${segs}`;
+}
+
+function atualizarBarraProgresso() {
+  const duracao = audioPlayer.duration;
+  const atual = audioPlayer.currentTime;
+
+  if (Number.isFinite(duracao) && duracao > 0) {
+    const pct = Math.min(100, Math.max(0, (atual / duracao) * 100));
+    barraProgressoPreenchidaEl.style.width = `${pct}%`;
+    barraProgressoEl.setAttribute("aria-valuenow", Math.round(pct));
+    tempoAtualEl.textContent = formatarDuracao(atual);
+    tempoTotalEl.textContent = formatarDuracao(duracao);
+  } else {
+    barraProgressoPreenchidaEl.style.width = "0%";
+    barraProgressoEl.setAttribute("aria-valuenow", 0);
+    tempoAtualEl.textContent = "0:00";
+    tempoTotalEl.textContent = "0:00";
+  }
+}
+
+function buscarPorClienteX(clientX) {
+  const rect = barraProgressoEl.getBoundingClientRect();
+  if (!rect.width || !Number.isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) {
+    return;
+  }
+  const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+  audioPlayer.currentTime = ratio * audioPlayer.duration;
+  atualizarBarraProgresso();
+}
 
 function atualizarEstadoVisualMusica() {
   const tocando = !audioPlayer.paused;
   btnVinilMusica.classList.toggle("tocando", tocando);
   btnPlayPause.textContent = tocando ? "❚❚" : "▶";
+
+  if (tocando) {
+    iniciarGiroVinil();
+  } else {
+    alinharVinilAoFim();
+  }
+
+  btnAleatorio.classList.toggle("ativo", modoAleatorio);
+  btnAleatorio.setAttribute("aria-pressed", modoAleatorio ? "true" : "false");
+
+  btnRepetir.classList.toggle("ativo", modoRepetir > 0);
+  btnRepetir.setAttribute("aria-pressed", modoRepetir > 0 ? "true" : "false");
+  if (modoRepetir === 1) {
+    btnRepetir.title = "Repetir: faixa atual";
+  } else if (modoRepetir === 2) {
+    btnRepetir.title = "Repetir: playlist";
+  } else {
+    btnRepetir.title = "Repetir: desligado";
+  }
 }
 
 function carregarMusica(index, autoPlay = false) {
-  indiceMusica = (index + playlist.length) % playlist.length;
+  if (!playlist.length) return;
+  indiceMusica = ((index % playlist.length) + playlist.length) % playlist.length;
   const faixa = playlist[indiceMusica];
 
   faixaAtualEl.textContent = faixa.artista
     ? `${faixa.nome} – ${faixa.artista}`
     : faixa.nome;
-  capaFaixaMiniEl.src = faixa.capa || "imagens/perfil.jpg";
+  capaFaixaMiniEl.src = faixa.capa || "utils/imagens/perfil.jpg";
   capaFaixaMiniEl.alt = faixa.nome;
 
   audioPlayer.src = faixa.src;
   audioPlayer.load();
+  atualizarBarraProgresso();
 
   if (autoPlay) {
     audioPlayer.play().catch(() => {});
   }
   atualizarEstadoVisualMusica();
+}
+
+function proximoIndiceMusica() {
+  if (playlist.length <= 1) return 0;
+  if (modoAleatorio) {
+    let sortudo = indiceMusica;
+    while (sortudo === indiceMusica) {
+      sortudo = Math.floor(Math.random() * playlist.length);
+    }
+    return sortudo;
+  }
+  return (indiceMusica + 1) % playlist.length;
 }
 
 function alternarJanelinhaMusica() {
@@ -224,8 +371,58 @@ function fecharJanelinhaMusica() {
   btnVinilMusica.setAttribute("aria-expanded", "false");
 }
 
-btnVinilMusica.addEventListener("click", alternarJanelinhaMusica);
+// Clique rápido abre/fecha a janelinha; clicar e segurar pausa a música
+let timerSegurarVinil = null;
+let segurouParaPausar = false;
+const TEMPO_SEGURAR_MS = 450;
+
+function limparTimerSegurarVinil() {
+  if (timerSegurarVinil !== null) {
+    clearTimeout(timerSegurarVinil);
+    timerSegurarVinil = null;
+  }
+}
+
+btnVinilMusica.addEventListener("pointerdown", (e) => {
+  if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") {
+    return;
+  }
+  segurouParaPausar = false;
+  limparTimerSegurarVinil();
+
+  timerSegurarVinil = setTimeout(() => {
+    segurouParaPausar = true;
+    if (!audioPlayer.paused) {
+      audioPlayer.pause();
+      atualizarEstadoVisualMusica();
+    }
+  }, TEMPO_SEGURAR_MS);
+});
+
+btnVinilMusica.addEventListener("pointerup", limparTimerSegurarVinil);
+btnVinilMusica.addEventListener("pointercancel", limparTimerSegurarVinil);
+btnVinilMusica.addEventListener("pointerleave", limparTimerSegurarVinil);
+
+btnVinilMusica.addEventListener("click", (e) => {
+  if (segurouParaPausar) {
+    e.preventDefault();
+    segurouParaPausar = false;
+    return;
+  }
+  alternarJanelinhaMusica();
+});
+
 btnFecharJanelinha.addEventListener("click", fecharJanelinhaMusica);
+
+btnAleatorio.addEventListener("click", () => {
+  modoAleatorio = !modoAleatorio;
+  atualizarEstadoVisualMusica();
+});
+
+btnRepetir.addEventListener("click", () => {
+  modoRepetir = (modoRepetir + 1) % 3;
+  atualizarEstadoVisualMusica();
+});
 
 btnPlayPause.addEventListener("click", async () => {
   if (audioPlayer.paused) {
@@ -239,17 +436,77 @@ btnPlayPause.addEventListener("click", async () => {
 });
 
 btnVoltar.addEventListener("click", () => {
+  if (audioPlayer.currentTime > 3 || playlist.length <= 1) {
+    audioPlayer.currentTime = 0;
+    atualizarBarraProgresso();
+    if (audioPlayer.paused) {
+      audioPlayer.play().catch(() => {});
+    }
+    return;
+  }
   carregarMusica(indiceMusica - 1, !audioPlayer.paused);
 });
 
 btnPular.addEventListener("click", () => {
-  carregarMusica(indiceMusica + 1, !audioPlayer.paused);
+  if (playlist.length <= 1) {
+    audioPlayer.currentTime = 0;
+    atualizarBarraProgresso();
+    if (audioPlayer.paused) {
+      audioPlayer.play().catch(() => {});
+    }
+    return;
+  }
+  carregarMusica(proximoIndiceMusica(), !audioPlayer.paused);
 });
 
+barraProgressoEl.addEventListener("pointerdown", (e) => {
+  arrastandoBarra = true;
+  barraProgressoEl.classList.add("arrastando-barra");
+  barraProgressoEl.setPointerCapture(e.pointerId);
+  buscarPorClienteX(e.clientX);
+});
+
+barraProgressoEl.addEventListener("pointermove", (e) => {
+  if (!arrastandoBarra) return;
+  buscarPorClienteX(e.clientX);
+});
+
+function encerrarArrastoBarra(e) {
+  if (!arrastandoBarra) return;
+  arrastandoBarra = false;
+  barraProgressoEl.classList.remove("arrastando-barra");
+  if (barraProgressoEl.hasPointerCapture(e.pointerId)) {
+    barraProgressoEl.releasePointerCapture(e.pointerId);
+  }
+}
+
+barraProgressoEl.addEventListener("pointerup", encerrarArrastoBarra);
+barraProgressoEl.addEventListener("pointercancel", encerrarArrastoBarra);
+
+audioPlayer.addEventListener("loadedmetadata", atualizarBarraProgresso);
+audioPlayer.addEventListener("timeupdate", () => {
+  if (!arrastandoBarra) {
+    atualizarBarraProgresso();
+  }
+});
 audioPlayer.addEventListener("play", atualizarEstadoVisualMusica);
 audioPlayer.addEventListener("pause", atualizarEstadoVisualMusica);
 audioPlayer.addEventListener("ended", () => {
-  carregarMusica(indiceMusica + 1, true);
+  if (modoRepetir === 1) {
+    audioPlayer.currentTime = 0;
+    audioPlayer.play().catch(() => {});
+    return;
+  }
+  if (
+    playlist.length > 1 &&
+    (modoAleatorio || modoRepetir === 2 || indiceMusica < playlist.length - 1)
+  ) {
+    carregarMusica(proximoIndiceMusica(), true);
+  } else {
+    audioPlayer.pause();
+    atualizarEstadoVisualMusica();
+    alinharVinilAoFim();
+  }
 });
 
 carregarMusica(0, false);
@@ -312,10 +569,11 @@ modalEl.addEventListener("click", (event) => {
   }
 });
 
-// --- ABA LATERAL DE POEMAS (MINI CARDS) ---
+// --- ABA LATERAL DE POEMAS (GATILHO NO CORAÇÃO + MINI CARDS) ---
 const listaPoemasEl = document.getElementById("lista-poemas");
 const drawerPoemasEl = document.getElementById("drawer-poemas");
 const drawerBackdropEl = document.getElementById("drawer-backdrop");
+const btnTogglePoemas = document.getElementById("btn-toggle-poemas");
 const btnAbrirPoemas = document.getElementById("btn-abrir-poemas");
 const btnFecharPoemas = document.getElementById("btn-fechar-poemas");
 
@@ -345,6 +603,17 @@ function alternarDrawerPoemas(abrir) {
   document.body.classList.toggle("drawer-aberto", abrir);
 }
 
+function alternarBotaoPoemas() {
+  const vaiMostrar = btnAbrirPoemas.hidden;
+  btnAbrirPoemas.hidden = !vaiMostrar;
+  btnTogglePoemas.setAttribute("aria-expanded", vaiMostrar ? "true" : "false");
+
+  if (!vaiMostrar && drawerPoemasEl.classList.contains("aberto")) {
+    alternarDrawerPoemas(false);
+  }
+}
+
+btnTogglePoemas.addEventListener("click", alternarBotaoPoemas);
 btnFecharPoemas.addEventListener("click", () => alternarDrawerPoemas(false));
 drawerBackdropEl.addEventListener("click", () => alternarDrawerPoemas(false));
 
@@ -561,7 +830,8 @@ tornarArrastavel(btnAbrirPoemas, {
 });
 
 tornarArrastavel(janelinhaMusica, {
-  ignorarSeletor: "button, .btn-controle, .btn-fechar-janelinha",
+  ignorarSeletor:
+    "button, .btn-controle, .btn-fechar-janelinha, .barra-progresso, .barra-progresso-wrap",
 });
 
 document.addEventListener("keydown", (event) => {

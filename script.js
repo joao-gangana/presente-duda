@@ -56,22 +56,37 @@ const fotosGaleria = [
   },
 ];
 
-// Mini cards de poemas da aba lateral (pode mandar os seus que eu coloco aqui)
+// 6 poemas traduzidos para a Duda
 const poemas = [
   {
-    titulo: "Poema 1 — Escolha diária",
+    titulo: "Poema 1 — O som da sua voz",
     verso:
-      "Entre tantos caminhos possíveis,\nfoi no seu sorriso que eu encontrei casa,\nno seu jeito que eu achei calma\ne no seu lado o meu lugar preferido.",
+      "Se a beleza tivesse voz,\nprovavelmente teria o seu som.\nEu costumava achar a lua bonita\naté ver o jeito que os seus olhos\nroubam a luz dela.\n\nEu costumava acreditar que poesia\nsó se escrevia em livros\naté o seu sorriso transformar\ncada momento comum em verso.\n\nDizem que a perfeição não existe.\nTalvez tenham razão,\nmas toda vez que você ri,\no mundo esquece os próprios defeitos.\n\nSe eu tivesse um único desejo,\nnão seria parar o tempo.\nSeria passar cada segundo dele\nolhando para você.",
   },
   {
-    titulo: "Poema 2 — Nós dois",
+    titulo: "Poema 2 — Como um cometa",
     verso:
-      "Não é sobre dias perfeitos,\né sobre ter você quando o dia pesa,\ntrocar um olhar que diz tudo\ne saber que ainda temos muito pela frente.",
+      "Eu não te amei porque estava sozinho.\nLonge disso.\nEu estava em paz no meu próprio mundo,\nenvolto no conforto da solidão.\n\nMas aí você apareceu,\ncomo um cometa riscando o meu céu noturno.\nA sua presença foi mais do que uma faísca.\nFoi uma chama que iluminou\na minha existência inteira.",
   },
   {
-    titulo: "Poema 3 — Seu espaço",
+    titulo: "Poema 3 — Muito antes do seu nome",
     verso:
-      "Guarde aqui o próximo poema\nque você quiser mandar para a Duda\ne eu deixo formatadinho neste card.",
+      "Como eu poderia amar outra pessoa\nse sempre sonhei com você?\nJá conheci gente gentil, pessoas boas,\ngente que ficou.\n\nJá sentei de frente para olhares acolhedores\ne tentei sentir alguma coisa,\nmas toda vez o meu coração olhou além deles\ne foi procurar por você.\n\nPorque você nunca foi só alguém que eu conheci,\nvocê foi alguém com quem eu já sonhava.\nMuito antes de saber o seu nome.\n\nEntão me diz,\ncomo eu poderia amar outra pessoa\nse sempre sonhei com você?",
+  },
+  {
+    titulo: "Poema 4 — Através dos meus olhos",
+    verso:
+      "Se você ao menos pudesse se ver\natravés dos meus olhos.\nTalvez assim entendesse por que eu admiro\na sua beleza tão em silêncio.\nPor que a sua presença rouba as minhas palavras\nenquanto enche o meu coração de coisas\nque ele anseia dizer.\n\nSe você pudesse se ver através dos meus olhos,\nentenderia por que eu acredito em Deus.\nPorque a sua existência parece intencional.\n\nFeita com propósito, tocada com cuidado,\nmoldada por uma mão que sabia exatamente\no que estava fazendo.\nVocê não é um acidente.\n\nVocê é a graça tornada visível,\num reflexo da paciência divina\ne de um desenho gentil.\nSe você ao menos pudesse se ver\natravés dos meus olhos.",
+  },
+  {
+    titulo: "Poema 5 — Muito além de sorte",
+    verso:
+      "Em inglês, dizem \"eu tenho sorte de ter você\".\nMas na poesia, a gente diz que,\nentre todas as pessoas que este mundo criou,\ncom todos os caminhos que eu poderia ter seguido\ne todas as vidas que eu poderia ter vivido,\nalgum milagre impossível de sintonia\nfez a minha história cruzar com a sua.\n\nE se eu passar o resto da vida\nprocurando uma palavra maior que sorte,\nainda acho que não seria suficiente\npara explicar o que você é para mim.",
+  },
+  {
+    titulo: "Poema 6 — Horas que vale guardar",
+    verso:
+      "Em inglês, a gente diz \"você é a minha pessoa favorita\".\nNa poesia, a gente diz que,\nentre todas as pessoas que eu poderia ter conhecido,\nvocê é aquela cuja presença\nfaz as horas comuns valerem a pena guardar.",
   },
 ];
 
@@ -589,13 +604,45 @@ modalEl.addEventListener("click", (event) => {
   }
 });
 
-// --- ABA LATERAL DE POEMAS (GATILHO NO CORAÇÃO + MINI CARDS) ---
+// --- ABA LATERAL DE POEMAS (GATILHO NO CORAÇÃO + MINI CARDS + GOLDEN BROWN) ---
 const listaPoemasEl = document.getElementById("lista-poemas");
 const drawerPoemasEl = document.getElementById("drawer-poemas");
 const drawerBackdropEl = document.getElementById("drawer-backdrop");
 const btnTogglePoemas = document.getElementById("btn-toggle-poemas");
 const btnAbrirPoemas = document.getElementById("btn-abrir-poemas");
 const btnFecharPoemas = document.getElementById("btn-fechar-poemas");
+const audioPoemas = document.getElementById("audio-poemas");
+let retomarPlaylistAoFechar = false;
+
+async function tocarMusicaPoemas() {
+  if (!audioPoemas) return;
+
+  retomarPlaylistAoFechar = !audioPlayer.paused;
+
+  if (retomarPlaylistAoFechar) {
+    audioPlayer.pause();
+    atualizarEstadoVisualMusica();
+  }
+
+  try {
+    await audioPoemas.play();
+  } catch (err) {}
+}
+
+function pararMusicaPoemas() {
+  if (!audioPoemas) return;
+
+  if (!audioPoemas.paused) {
+    audioPoemas.pause();
+  }
+  audioPoemas.currentTime = 0;
+
+  if (retomarPlaylistAoFechar) {
+    retomarPlaylistAoFechar = false;
+    audioPlayer.play().catch(() => {});
+    atualizarEstadoVisualMusica();
+  }
+}
 
 function renderizarPoemas() {
   listaPoemasEl.innerHTML = "";
@@ -621,6 +668,12 @@ function alternarDrawerPoemas(abrir) {
   btnAbrirPoemas.setAttribute("aria-expanded", abrir ? "true" : "false");
   drawerBackdropEl.hidden = !abrir;
   document.body.classList.toggle("drawer-aberto", abrir);
+
+  if (abrir) {
+    tocarMusicaPoemas();
+  } else {
+    pararMusicaPoemas();
+  }
 }
 
 function alternarBotaoPoemas() {
